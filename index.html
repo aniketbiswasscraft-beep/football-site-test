@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Y68° — Find Your Street Ballers</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+  <!-- Global SVG Distortion Filter -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="lg-distort" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.008" numOctaves="1" result="turbulence"/>
+        <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="35" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Global Noise Overlay -->
+  <div class="noise-overlay"></div>
+
+  <!-- Three.js Canvas -->
+  <canvas id="hero-canvas"></canvas>
+
+  <!-- SECTION 1 — NAVBAR -->
+  <nav class="navbar glass-pill">
+    <a href="#hero-section" class="nav-logo">Y68°</a>
+    <div class="nav-links">
+      <a href="#hero-section">Match</a>
+      <a href="#stats-section">Leaderboard</a>
+      <a href="#how-section">How it works</a>
+      <a href="#site-footer">About</a>
+    </div>
+    <button class="profile-btn glass-pill">
+      <span class="pulse-dot"></span>
+      My profile
+    </button>
+  </nav>
+
+  <!-- SECTION 2 — HERO -->
+  <section id="hero-section">
+    <!-- Product Hunt Badge -->
+    <div class="ph-badge glass-card" id="ph-badge">
+      <svg class="ph-logo" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="20" fill="#FF6154"/>
+        <path d="M22.2 13h-4.7v14h3v-5h1.7c3 0 5-1.8 5-4.5s-2-4.5-5-4.5zm0 6h-1.7v-3h1.7c1.3 0 2.2.7 2.2 1.5s-.9 1.5-2.2 1.5z" fill="#FFF"/>
+      </svg>
+      <div class="ph-text">
+        <span class="ph-sub">#1 Product of the Day</span>
+        <span class="ph-main">Product Hunt</span>
+      </div>
+    </div>
+
+    <!-- Event Card -->
+    <div class="event-card-wrapper" id="event-card">
+      <div class="ec-bend"></div>
+      <div class="ec-face"></div>
+      <div class="ec-edge"></div>
+      <div class="ec-content">
+        <div class="ec-photo-wrapper">
+          <img src="https://images.unsplash.com/photo-1510566337590-2fc1f21d0faa?auto=format&fit=crop&w=560&q=80" alt="Urban street football pitch" class="ec-photo">
+          <div class="ec-photo-overlay"></div>
+          <div class="ec-photo-pills">
+            <span class="ec-pill">5 min walk</span>
+            <span class="ec-pill ec-pill-dot">● Pitch A</span>
+          </div>
+          <div class="ec-photo-info">
+            <h3 class="ec-photo-title">Underground 5v5</h3>
+            <span class="ec-photo-date">May 12, 9 PM</span>
+          </div>
+        </div>
+
+        <div class="ec-organizer">
+          <div class="ec-org-left">
+            <div class="org-av grad-1"></div>
+            <div class="ec-org-details">
+              <span class="org-name">Matthew Walker</span>
+              <span class="org-label">pitch captain</span>
+            </div>
+          </div>
+          <div class="ec-org-right">
+            <div class="mini-avatars">
+              <div class="mini-av grad-2"></div>
+              <div class="mini-av grad-3"></div>
+              <div class="mini-av grad-4"></div>
+            </div>
+            <span class="mini-av-badge">+3</span>
+          </div>
+        </div>
+
+        <div class="ec-venue">
+          <span class="venue-name">The Cage Shibuya</span>
+          <span class="venue-address">123 Sakura Park, Sakyo-ku, Kyoto</span>
+        </div>
+
+        <div class="ec-actions">
+          <button class="ec-btn ec-btn-ghost">Check location</button>
+          <button class="ec-btn ec-btn-filled">Enter Match</button>
+        </div>
+        
+        <div class="ec-footer">
+          <span>✓ Open Pitch</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Text -->
+    <div class="hero-text" id="hero-text">
+      <span class="section-eyebrow">JOIN MATCH</span>
+      <h1 class="hero-headline">
+        <span class="hl-line">FIND YOUR</span>
+        <span class="hl-line">STREET</span>
+        <span class="hl-line">PITCH</span>
+      </h1>
+      <div class="hero-brand-mark">
+        <span class="brand-y68">Y68°</span>
+      </div>
+      <div class="pricing-strip glass-pill">
+        <span>$100 / Season Pass</span>
+        <a href="#how-section" class="pricing-cta">Get In →</a>
+      </div>
+    </div>
+
+    <!-- Signature SVG -->
+    <div class="signature-wrapper" id="sig-wrap">
+      <svg class="sig-svg" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+        <path class="sp1" d="M20,60 C50,20 80,80 110,40 C125,20 145,30 170,10" fill="none" stroke="#0f0f0f" stroke-width="2" stroke-linecap="round"/>
+        <path class="sp2" d="M35,75 C75,55 115,85 145,50" fill="none" stroke="#0f0f0f" stroke-width="1.5" stroke-linecap="round"/>
+        <path class="sp3" d="M50,85 C90,85 120,95 160,70" fill="none" stroke="#0f0f0f" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span class="scroll-text">scroll</span>
+    </div>
+
+    <!-- Drag Hint -->
+    <div class="drag-hint">
+      <span>↔ drag to spin</span>
+    </div>
+
+    <!-- Nav Arrow Button -->
+    <button class="nav-arrow-btn glass-pill" id="nav-arrow" aria-label="Next Section">
+      <span class="arrow-symbol">›</span>
+    </button>
+  </section>
+
+  <!-- SECTION 3 — STATS -->
+  <section id="stats-section">
+    <div class="stats-watermark">PITCH</div>
+    <div class="stats-left">
+      <span class="section-eyebrow">By The Numbers</span>
+      <h2 class="section-headline">THE STREETS<br>ARE PLAYING.</h2>
+      <p class="section-body">
+        From Tokyo to London, Lagos to Buenos Aires — squads are running Y68° matches every single day.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-card glass-card">
+          <div class="stat-header">
+            <span class="stat-number">45K+</span>
+            <span class="stat-badge badge-green">↑ +18% this month</span>
+          </div>
+          <span class="stat-label">Registered Players</span>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-header">
+            <span class="stat-number">1,210</span>
+            <span class="stat-badge badge-green">↑ +12% vs last week</span>
+          </div>
+          <span class="stat-label">Matches This Week</span>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-header">
+            <span class="stat-number">74</span>
+            <span class="stat-badge badge-grey">→ 4 new this half</span>
+          </div>
+          <span class="stat-label">Active Hub Cities</span>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-header">
+            <span class="stat-number">4.8★</span>
+            <span class="stat-badge badge-green">↑ Consistent</span>
+          </div>
+          <span class="stat-label">Squad Fair-Play Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 — HOW IT WORKS -->
+  <section id="how-section">
+    <div class="how-watermark">KICK</div>
+    <div class="how-content">
+      <span class="section-eyebrow">HOW IT WORKS</span>
+      <h2 class="section-headline">THREE STEPS<br>TO THE KICKOFF</h2>
+      
+      <div class="steps-list">
+        <div class="step-item glass-card">
+          <div class="step-num">01</div>
+          <div class="step-details">
+            <h3 class="step-title">Locate a Pitch</h3>
+            <p class="step-desc">Browse open street pitches and local tournaments near you. Filter by skill tier, surface type, or time.</p>
+          </div>
+          <span class="step-arrow">→</span>
+        </div>
+        
+        <div class="step-item glass-card">
+          <div class="step-num">02</div>
+          <div class="step-details">
+            <h3 class="step-title">Claim Your Spot</h3>
+            <p class="step-desc">Tap to lace up and join instantly, or lock down a pitch to host your own 5v5 game in under 30 seconds.</p>
+          </div>
+          <span class="step-arrow">→</span>
+        </div>
+        
+        <div class="step-item glass-card">
+          <div class="step-num">03</div>
+          <div class="step-details">
+            <h3 class="step-title">Earn Your Stripes</h3>
+            <p class="step-desc">Every performance impacts your global rating. Climb the local leaderboard, capture dynamic badges, and get scouted.</p>
+          </div>
+          <span class="step-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="how-cta-row">
+        <button class="how-cta-btn">Step on the Pitch →</button>
+        <div class="how-ph-badge glass-pill">
+          <svg class="ph-logo-small" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="20" fill="#FF6154"/>
+            <path d="M22.2 13h-4.7v14h3v-5h1.7c3 0 5-1.8 5-4.5s-2-4.5-5-4.5zm0 6h-1.7v-3h1.7c1.3 0 2.2.7 2.2 1.5s-.9 1.5-2.2 1.5z" fill="#FFF"/>
+          </svg>
+          <div class="how-ph-text">
+            <span>Featured on <strong>Product Hunt</strong></span>
+            <span class="how-ph-rank">#1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 — FOOTER -->
+  <footer id="site-footer">
+    <div class="footer-bg-ball"></div>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Brand Column -->
+        <div class="footer-col footer-brand">
+          <span class="footer-logo">Y68°</span>
+          <p class="footer-tagline">The world's most premium urban street football network.</p>
+          <div class="footer-socials">
+            <a href="#" class="social-pill glass-pill">𝕏 Twitter</a>
+            <a href="#" class="social-pill glass-pill">▶ Instagram</a>
+            <a href="#" class="social-pill glass-pill">in LinkedIn</a>
+          </div>
+        </div>
+
+        <!-- Links Grid Column -->
+        <div class="footer-col footer-links-col">
+          <div class="links-subcol">
+            <span class="subcol-title">Platform</span>
+            <a href="#">Find Pitches</a>
+            <a href="#">Leaderboard</a>
+            <a href="#">Map Finder</a>
+            <a href="#">Setup Match</a>
+          </div>
+          <div class="links-subcol">
+            <span class="subcol-title">Community</span>
+            <a href="#">Players</a>
+            <a href="#">Squads</a>
+            <a href="#">Local Leagues</a>
+            <a href="#">Rankings</a>
+          </div>
+          <div class="links-subcol">
+            <span class="subcol-title">Company</span>
+            <a href="#">Philosophy</a>
+            <a href="#">Journal</a>
+            <a href="#">Press Desk</a>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+
+        <!-- Newsletter Column -->
+        <div class="footer-col footer-newsletter">
+          <div class="newsletter-card">
+            <h3 class="newsletter-title">Never Miss Kickoff</h3>
+            <p class="newsletter-desc">Drop your email. Get instant pings when a high-stakes match logs near your sector.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault();">
+              <input type="email" placeholder="Enter your email" class="newsletter-input" required>
+              <button type="submit" class="newsletter-btn" aria-label="Subscribe">→</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>&copy; 2026 Y68° Street Football. All rights reserved.</span>
+          <div class="legal-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Cookies</a>
+          </div>
+        </div>
+        <div class="footer-bottom-center">
+          <div class="footer-ph-badge glass-pill">
+            <svg class="ph-logo-small" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="20" fill="#FF6154"/>
+              <path d="M22.2 13h-4.7v14h3v-5h1.7c3 0 5-1.8 5-4.5s-2-4.5-5-4.5zm0 6h-1.7v-3h1.7c1.3 0 2.2.7 2.2 1.5s-.9 1.5-2.2 1.5z" fill="#FFF"/>
+            </svg>
+            <span>Product of the Day <strong>#1</strong></span>
+          </div>
+        </div>
+        <div class="footer-bottom-right">
+          <div class="ticker-wrap">
+            <div class="ticker">
+              <span>TOKYO · KYOTO · OSAKA · SEOUL · DUBAI · NYC · LONDON · PARIS · RIO · SYDNEY · TOKYO · KYOTO · OSAKA · SEOUL · DUBAI · NYC · LONDON · PARIS · RIO · SYDNEY · </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
